@@ -8,6 +8,8 @@
     <title>zelda</title>
   </head>
   <body>
+    <div data-barba="wrapper">
+      <div data-barba="container" data-barba-namespace="contact" data-barba-theme="abyss">
     <!-- navbar -->
     <div class="navbar sticky top-0 z-50 bg-base-100/75 shadow-sm">
       <div class="navbar-start">
@@ -39,18 +41,16 @@
           </ul>
         </div>
 
-         <!-- triforce -->
         <model-viewer
-  id="vitrine"
-  src="./src/assets/model_3d/triforce (1).glb"
-  class="w-12 h-12 shrink-0"
-  loading="eager"
-  auto-rotate
-  rotation-per-second="60deg"
-  auto-rotate-delay="0"
-  alt="triforce">
-</model-viewer>
-
+          id="vitrine"
+          src="./src/assets/model_3d/triforce (1).glb"
+          class="w-12 h-12 shrink-0"
+          loading="eager"
+          auto-rotate
+          rotation-per-second="60deg"
+          auto-rotate-delay="0"
+          alt="triforce"
+        ></model-viewer>
       </div>
       <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1">
@@ -149,5 +149,7 @@
 
       </aside>
     </footer>
+      </div>
+    </div>
   </body>
 </html>
