@@ -2,4 +2,6 @@
 @import "lucide-static/font/lucide.css";
 @import "animate.css";
 
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: all;
+}
