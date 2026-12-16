@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "lucide-static/font/lucide.css";
+@import "animate.css";
+
+@plugin "daisyui";

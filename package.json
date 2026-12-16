@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "animate.css": "^4.1.1",
+    "daisyui": "^5.8.3",
+    "gsap": "^3.15.1",
+    "lucide-static": "^1.92.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "name": "web-3_projet-final",
+  "version": "1.0.0",
+  "description": "https://www.igdb.com/games/the-legend-of-zelda-twilight-princess-hd#media",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElChavo00/web-3_projet-final.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ElChavo00/web-3_projet-final/issues"
+  },
+  "homepage": "https://github.com/ElChavo00/web-3_projet-final#readme"
+}
