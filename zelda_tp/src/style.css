@@ -23,9 +23,23 @@
 }
 
 body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   font-family: "Cinzel Decorative", Georgia, "Times New Roman", serif;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+[data-barba="wrapper"],
+[data-barba="container"] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+[data-barba="container"] > footer {
+  margin-top: auto;
 }

@@ -2,6 +2,44 @@ import "@google/model-viewer";
 import { gsapAnimations } from "./gsap.js";
 import barba from "@barba/core";
 import gsap from "gsap";
+import "./contact.js";
+
+const media = document.querySelector("#background-music");
+if (!(media instanceof HTMLAudioElement)) {
+  throw new Error("L'élément audio de fond est introuvable.");
+}
+
+media.loop = true;
+media.muted = true;
+media.preload = "none";
+
+function syncAudioControls(root = document) {
+  root.querySelectorAll(".audio-toggle").forEach((control) => {
+    control.checked = !media.muted;
+  });
+}
+
+document.addEventListener("change", (event) => {
+  const control = event.target;
+  if (
+    !(control instanceof HTMLInputElement) ||
+    !control.matches(".audio-toggle")
+  ) {
+    return;
+  }
+
+  media.muted = !control.checked;
+  if (control.checked && media.paused) {
+    media.play().catch((error) => {
+      media.muted = true;
+      syncAudioControls();
+      console.error("Impossible de démarrer la musique.", error);
+    });
+  }
+});
+
+media.addEventListener("volumechange", () => syncAudioControls());
+syncAudioControls();
 
 barba.init({
   transitions: [
@@ -27,6 +65,7 @@ barba.init({
           "home-background",
           data.next.container.dataset.barbaNamespace === "home",
         );
+        syncAudioControls(data.next.container);
       },
     },
   ],

@@ -8,6 +8,12 @@
     <title>zelda</title>
   </head>
   <body>
+    <audio id="background-music" hidden loop muted preload="none">
+      <source
+        src="./src/assets/audios/valentinik-sunset-at-the-castle-350754.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
     <div data-barba="wrapper">
       <div
         data-barba="container"
@@ -15,7 +21,7 @@
         data-barba-theme="coffee"
       >
         <!-- navbar -->
-        <div class="navbar sticky top-0 z-50 bg-base-100/75 shadow-sm">
+        <div class="navbar sticky top-0 z-50 -mb-16 bg-base-100/75 shadow-sm">
           <div class="navbar-start">
             <div class="dropdown">
               <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
@@ -69,7 +75,7 @@
             <div>
               <label class="swap">
                 <!-- this hidden checkbox controls the state -->
-                <input type="checkbox" />
+                <input type="checkbox" class="audio-toggle" />
 
                 <!-- volume on icon -->
                 <svg
@@ -201,6 +207,8 @@
               d'intégration multimédia, Collège Montmorency. Non affilié aux
               titulaires des droits.
             </p>
+          </aside>
+        </footer>
       </div>
     </div>
   </body>
