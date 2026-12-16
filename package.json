@@ -1,11 +1,13 @@
 {
   "dependencies": {
+    "@google/model-viewer": "^4.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "animate.css": "^4.1.1",
     "daisyui": "^5.8.3",
     "gsap": "^3.15.1",
     "lucide-static": "^1.92.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "^0.183.2"
   },
   "name": "web-3_projet-final",
   "version": "1.0.0",
