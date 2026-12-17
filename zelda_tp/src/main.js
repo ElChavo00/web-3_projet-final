@@ -1,5 +1,6 @@
 import barba from "@barba/core";
 import triforceModelUrl from "./assets/model_3d/triforce.glb?url";
+import teleportSoundUrl from "./assets/audios/Teleportation.mp3?url";
 import {
   animatePage,
   fadePageIn,
@@ -7,6 +8,7 @@ import {
   revertPageAnimations,
 } from "./gsap.js";
 
+// Restaure le choix clair/sombre tout en gardant le thème sombre propre à chaque page.
 const THEME_STORAGE_KEY = "zelda-theme";
 const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
 let themePreference = storedTheme === "light" ? "light" : "dark";
@@ -25,16 +27,25 @@ function themeForPage(container) {
 
 document.documentElement.dataset.theme = themeForPage(initialContainer);
 
-const modelViewers = document.querySelectorAll("model-viewer");
-modelViewers.forEach((viewer) => {
-  viewer.setAttribute("src", triforceModelUrl);
-});
-if (modelViewers.length > 0) {
+// Réattribue le modèle aux nouveaux éléments insérés par les transitions Barba.
+function setupModelViewers(container) {
+  const modelViewers = container.querySelectorAll("model-viewer");
+  if (modelViewers.length === 0) {
+    return;
+  }
+
+  modelViewers.forEach((viewer) => {
+    viewer.setAttribute("src", triforceModelUrl);
+  });
+
   import("@google/model-viewer").catch((error) => {
     console.error("Impossible de charger le visualiseur 3D.", error);
   });
 }
 
+setupModelViewers(initialContainer);
+
+// La musique et le son de navigation sont distincts et ne sont pas préchargés.
 const media = document.querySelector("#background-music");
 if (!(media instanceof HTMLAudioElement)) {
   throw new Error("L'élément audio de fond est introuvable.");
@@ -43,6 +54,30 @@ if (!(media instanceof HTMLAudioElement)) {
 media.loop = true;
 media.muted = true;
 media.preload = "none";
+
+const navigationSound = new Audio(teleportSoundUrl);
+navigationSound.preload = "none";
+navigationSound.volume = 0.5;
+
+// La délégation de clic continue de fonctionner après le remplacement d'une page.
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) {
+    return;
+  }
+
+  const navigationLink = target.closest(
+    'header a[href="./index.html"], header a[href="./jeu.html"], header a[href="./contact.html"]',
+  );
+  if (!navigationLink) {
+    return;
+  }
+
+  navigationSound.currentTime = 0;
+  navigationSound.play().catch((error) => {
+    console.error("Impossible de jouer le son de navigation.", error);
+  });
+});
 
 function syncAudioControls(root = document) {
   root.querySelectorAll(".audio-toggle").forEach((control) => {
@@ -56,6 +91,7 @@ function syncThemeControls(root = document) {
   });
 }
 
+// Branche les commandes de chaque carrousel présent dans le conteneur courant.
 function setupRegionCarousels(container) {
   if (!container) {
     return;
@@ -100,6 +136,7 @@ function setupRegionCarousels(container) {
   });
 }
 
+// EmailJS n'est chargé que si le conteneur contient le formulaire de contact.
 function setupContactForm(container) {
   const form = container?.querySelector("#formulaire-contact");
   if (!form) {
@@ -113,6 +150,7 @@ function setupContactForm(container) {
     });
 }
 
+// Les contrôles du thème et du son restent actifs après les transitions Barba.
 document.addEventListener("change", (event) => {
   const control = event.target;
   if (!(control instanceof HTMLInputElement)) {
@@ -150,6 +188,7 @@ media.addEventListener("volumechange", () => syncAudioControls());
 syncAudioControls();
 syncThemeControls();
 
+// Réinitialise les composants après chaque transition, sans recharger le document.
 barba.init({
   transitions: [
     {
@@ -177,6 +216,7 @@ barba.init({
         );
         syncAudioControls(data.next.container);
         syncThemeControls(data.next.container);
+        setupModelViewers(data.next.container);
         setupRegionCarousels(data.next.container);
         setupContactForm(data.next.container);
         animatePage(data.next.container);
@@ -185,6 +225,7 @@ barba.init({
   ],
 });
 
+// Initialise les comportements de la page ouverte au premier chargement.
 setupRegionCarousels(initialContainer);
 setupContactForm(initialContainer);
 animatePage(initialContainer);
