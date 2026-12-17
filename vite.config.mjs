@@ -9,6 +9,8 @@ export default defineConfig({
   base: "./",
   plugins: [tailwindcss()],
   build: {
+    outDir: "../dist",
+    emptyOutDir: true,
     rolldownOptions: {
       input: {
         index: "index.html",

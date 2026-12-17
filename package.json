@@ -16,6 +16,7 @@
   "description": "https://www.igdb.com/games/the-legend-of-zelda-twilight-princess-hd#media",
   "main": "index.js",
   "scripts": {
+    "build": "vite build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
